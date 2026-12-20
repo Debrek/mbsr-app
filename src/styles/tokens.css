@@ -1,0 +1,56 @@
+/*
+ * Design-Werte aus design-referenz/ – nur hier ändern.
+ * Kontraste geprüft: alle Textfarben ≥ 4,5:1 auf ihren Flächen.
+ */
+:root {
+  /* Flächen */
+  --c-bg: #f6f1e7;
+  --c-surface: #fffdf8;
+  --c-white: #ffffff;
+
+  /* Akzent */
+  --c-accent: #4a6349;
+  --c-accent-hover: #33462f;
+  --c-accent-soft: #e4eadf; /* Icon-Kreise, Hinweisflächen */
+  --c-accent-soft-2: #cfdac8; /* Atem-Kreis, Mitte */
+  --c-accent-soft-3: #a9bca2; /* Atem-Kreis, innen */
+  --c-accent-track: #6e8a6c; /* Fortschritt auf Akzentfläche */
+  --c-on-accent: #ffffff;
+  --c-on-accent-muted: #dce6d6;
+
+  /* Text */
+  --c-text: #2b2b26;
+  --c-text-muted: #6b675d;
+  --c-text-label: #4f4b42;
+  --c-icon-muted: #8a8577; /* Ziehgriff – nur Symbol, 3:1 */
+
+  /* Linien */
+  --c-line: #e6dfd0;
+  --c-line-strong: #d9d1bf;
+  --c-track: #ded7c7; /* Fortschrittsbalken-Hintergrund */
+
+  /* Upload-Feld (Kursleitung) */
+  --c-drop-bg: #f3f6ef;
+  --c-drop-border: #b9c7b2;
+  --c-drop-text: #5f6a5a;
+
+  /* Schrift */
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Ecken */
+  --r-input: 12px;
+  --r-button: 14px;
+  --r-card: 16px;
+  --r-panel: 20px;
+  --r-hero: 22px;
+
+  /* Maße */
+  --touch: 44px; /* Mindestgröße für Touch-Flächen */
+  --page-x: 24px;
+  --page-max: 480px;
+  --tabbar-h: 64px;
+
+  /* Bewegung */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}

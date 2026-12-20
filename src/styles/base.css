@@ -1,0 +1,211 @@
+/* Grundstil + wiederverwendbare Klassen (Buttons, Eingabefelder, Überschriften) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--c-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: 400 15px/1.4 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--c-accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--c-accent-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Nur für Screenreader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Typografie ---------- */
+
+.eyebrow {
+  font: 600 12px/1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.section-title {
+  font: 600 12px/1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.title-xl {
+  font: 600 34px/1.15 var(--font-serif);
+}
+.title-l {
+  font: 600 30px/1.2 var(--font-serif);
+}
+.title-m {
+  font: 600 19px/1.2 var(--font-serif);
+}
+
+.muted {
+  color: var(--c-text-muted);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-button);
+  font: 600 16px/1 var(--font-sans);
+  transition: background-color 0.15s var(--ease);
+}
+.btn-primary {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.btn-primary:hover {
+  background: var(--c-accent-hover);
+  color: var(--c-on-accent);
+}
+.btn-secondary {
+  min-height: var(--touch);
+  padding: 0 16px;
+  border-radius: var(--r-input);
+  background: var(--c-white);
+  color: var(--c-accent);
+  font-size: 14px;
+}
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-text-muted);
+}
+.btn-icon:hover {
+  color: var(--c-accent);
+}
+.btn:disabled,
+.btn-icon:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Formulare ---------- */
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 13px/1.3 var(--font-sans);
+  color: var(--c-text-label);
+}
+.input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-input);
+  background: var(--c-white);
+  font: 400 16px/1.2 var(--font-sans); /* 16px: iOS zoomt sonst beim Antippen */
+  color: var(--c-text);
+}
+textarea.input {
+  padding: 10px 12px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+/* ---------- Flächen ---------- */
+
+.card {
+  background: var(--c-surface);
+  border-radius: var(--r-card);
+}
+.panel {
+  background: var(--c-surface);
+  border-radius: var(--r-panel);
+  padding: 18px;
+}
+
+/* Icon im hellgrünen Kreis */
+.icon-circle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
