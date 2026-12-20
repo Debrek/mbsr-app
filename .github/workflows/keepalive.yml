@@ -1,0 +1,27 @@
+# Tägliches Lebenszeichen an Supabase, damit das Gratis-Projekt nicht pausiert
+# (Supabase pausiert Gratis-Projekte nach 7 Tagen ohne Nutzung).
+# Der Aufruf nutzt nur den öffentlichen App-Schlüssel und einen ungültigen Code:
+# Die Funktion fragt dabei die Datenbank ab und antwortet mit 401 – das ist gewollt.
+name: Supabase wach halten
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # täglich 05:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Funktion „catalog“ aufrufen
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST \
+            'https://sozcurpoquhojqpttskw.supabase.co/functions/v1/catalog' \
+            -H 'apikey: sb_publishable_uSoFtTMjaXGy3xFL3HH3Rw_WfT9oh-s' \
+            -H 'Content-Type: application/json' \
+            -d '{"code":"lebenszeichen"}')
+          echo "Antwort: $status"
+          # 401 = Datenbank wurde abgefragt, Code wie erwartet abgelehnt
+          test "$status" = "401"
