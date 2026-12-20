@@ -6,7 +6,8 @@ export type Route =
   | { name: 'list' }
   | { name: 'player'; id: string }
   | { name: 'offline' }
-  | { name: 'info' };
+  | { name: 'info' }
+  | { name: 'admin' };
 
 function parse(hash: string): Route {
   const path = hash.replace(/^#/, '') || '/';
@@ -14,6 +15,7 @@ function parse(hash: string): Route {
   if (player) return { name: 'player', id: player[1] };
   if (path === '/offline') return { name: 'offline' };
   if (path === '/kursinfo') return { name: 'info' };
+  if (path === '/kursleitung') return { name: 'admin' };
   return { name: 'list' };
 }
 
@@ -28,4 +30,5 @@ export const href = {
   player: (id: string) => `#/uebung/${id}`,
   offline: '#/offline',
   info: '#/kursinfo',
+  admin: '#/kursleitung',
 };

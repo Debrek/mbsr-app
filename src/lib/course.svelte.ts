@@ -166,3 +166,19 @@ export function retry() {
   course.status = 'loading';
   refresh();
 }
+
+/**
+ * Für die Kursleitung: aktuellen Code auf diesem Gerät übernehmen und die Übungen
+ * neu laden – so funktioniert die Teilnehmer-Ansicht nach einer Code-Änderung sofort.
+ */
+export function adoptCode(code: string) {
+  if (demoMode || !code || storedCode() === code) return;
+  storeCode(code);
+  course.codeMessage = '';
+  refresh();
+}
+
+/** Nach Änderungen im Verwaltungsbereich die Teilnehmer-Ansicht auffrischen */
+export function refreshCourse() {
+  if (!demoMode && storedCode()) refresh();
+}

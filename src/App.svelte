@@ -14,7 +14,11 @@
   import Notice from './components/Notice.svelte';
   import { config } from './config';
 
-  let ready = $derived(course.status === 'ready' && !!course.catalog);
+  // Verwaltungsbereich: eigener Teil ohne Kurs-Code, wird erst bei Bedarf geladen
+  let onAdmin = $derived(router.route.name === 'admin');
+  const loadAdmin = () => import('./admin/AdminApp.svelte');
+
+  let ready = $derived(course.status === 'ready' && !!course.catalog && !onAdmin);
   let onPlayer = $derived(ready && router.route.name === 'player');
   let showMini = $derived(ready && !!player.current && !onPlayer);
 
@@ -24,7 +28,13 @@
     const name = router.route.name;
     if (name !== 'player') {
       document.title =
-        name === 'offline' ? `Offline – ${config.appName}` : name === 'info' ? `Kursinfo – ${config.appName}` : 'Deine Übungen';
+        name === 'offline'
+          ? `Offline – ${config.appName}`
+          : name === 'info'
+            ? `Kursinfo – ${config.appName}`
+            : name === 'admin'
+              ? `Kursleitung – ${config.appName}`
+              : 'Deine Übungen';
     }
     if (firstRender) {
       firstRender = false;
@@ -37,8 +47,19 @@
 
 <!-- --dock: Platz für den Mini-Player über den Tabs -->
 <div class="shell" style:--dock={showMini ? '72px' : '0px'}>
-  <main class={{ full: onPlayer }}>
-    {#if course.status === 'loading'}
+  <main class={{ full: onPlayer, bare: !ready }}>
+    {#if onAdmin}
+      {#await loadAdmin()}
+        <p class="muted loading">Einen Moment …</p>
+      {:then { default: AdminApp }}
+        <AdminApp />
+      {:catch}
+        <div class="error">
+          <Notice icon="info" title="Gerade keine Verbindung" text="Der Bereich für die Kursleitung konnte nicht geladen werden." />
+          <button class="btn btn-primary" onclick={() => location.reload()}>Noch einmal versuchen</button>
+        </div>
+      {/await}
+    {:else if course.status === 'loading'}
       <p class="muted loading">Einen Moment …</p>
     {:else if course.status === 'need-code'}
       <CodeEntry />
@@ -73,6 +94,10 @@
     margin: 0 auto;
     padding: calc(env(safe-area-inset-top, 0px) + 40px) var(--page-x)
       calc(var(--tabbar-h) + var(--dock) + 32px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Ohne Tab-Leiste unten weniger Abstand */
+  main.bare {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   }
   /* Player: ganze Bildschirmhöhe, keine Tabs (wie im Entwurf) */
   main.full {

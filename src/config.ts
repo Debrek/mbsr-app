@@ -19,4 +19,12 @@ export const config = {
    */
   supabaseUrl: 'https://sozcurpoquhojqpttskw.supabase.co',
   supabasePublishableKey: 'sb_publishable_uSoFtTMjaXGy3xFL3HH3Rw_WfT9oh-s',
+
+  /**
+   * Konto der Kursleitung (Etappe 6). Nur zum Anmelden – an diese Adresse wird nichts
+   * verschickt. Angelegt im Supabase-Dashboard unter Authentication → Users.
+   */
+  adminEmail: 'kursleitung@mbsr-lorch.de',
+  /** Größte erlaubte Audiodatei in MB (Supabase Free: 50 MB) */
+  maxUploadMB: 50,
 } as const;

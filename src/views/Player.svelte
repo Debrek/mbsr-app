@@ -57,6 +57,7 @@
     <p class="eyebrow">{category?.name}</p>
     <h1 class="title-l" tabindex="-1">{recording.title}</h1>
     <p class="by">Angeleitet von {config.leaderName}</p>
+    {#if recording.description}<p class="desc">{recording.description}</p>{/if}
 
     <div class="progress">
       <Seekbar value={shown} max={duration} disabled={!hasAudio} oninput={(v) => (dragValue = v)} onchange={seekTo} />
@@ -191,6 +192,13 @@
     font: 400 15px/1.4 var(--font-sans);
     color: var(--c-text-muted);
     text-align: center;
+  }
+
+  .desc {
+    margin-top: 12px;
+    font: 400 15px/1.5 var(--font-sans);
+    text-align: center;
+    white-space: pre-line;
   }
 
   .progress {

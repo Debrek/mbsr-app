@@ -30,9 +30,10 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       injectManifest: {
-        // App-Hülle immer speichern – Audio nie automatisch, nur auf Wunsch
+        // App-Hülle immer speichern – Audio nie automatisch, nur auf Wunsch.
+        // Der Verwaltungsbereich (AdminApp-…) braucht ohnehin Internet: nicht vorab laden.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        globIgnores: ['**/audio/**', '**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
+        globIgnores: ['**/audio/**', '**/AdminApp-*', '**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
       },
       devOptions: { enabled: false },
     }),
