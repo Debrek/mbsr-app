@@ -2,7 +2,7 @@
 
 Angeleitete Meditationen eines MBSR-Kurses zum Anhören – auf iPhone und Android, auch offline.
 
-**App:** https://debrek.github.io/mbsr-app/
+**App:** https://mbsr-lorch.de
 
 ## Entwicklung
 
