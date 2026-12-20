@@ -1,147 +1,285 @@
 /*
  * Designs zum Umschalten (Kursleitung → „Aussehen“). „Salbei“ ist der Grundstil aus tokens.css.
- * Jedes Design überschreibt nur Variablen. Kontraste geprüft: Text ≥ 4,5:1, Symbole ≥ 3:1.
- * Gesetzt wird es über <html data-theme="…">; Vorschauen setzen data-theme auf ein Kästchen.
+ * Jedes Design hat eigene Farben (Variablen) UND eigene Formen (Regeln unten je Design).
+ * Gesetzt über <html data-theme="…">; die Vorschau-Kacheln setzen data-theme auf sich selbst.
+ * Kontraste geprüft: Text ≥ 4,5:1, Symbole ≥ 3:1.
+ *
+ * :root[data-theme=…] hat absichtlich mehr Gewicht als die Regeln in den Bausteinen.
  */
 
-/* Terrakotta – warmer Ton, weiche Schrift, rundere Ecken */
-[data-theme='terrakotta'] {
-  --c-bg: #f6ece2;
-  --c-surface: #fff9f3;
-  --c-field: #fffdfa;
-  --c-accent: #9a4c33;
-  --c-accent-hover: #7c3b27;
-  --c-accent-soft: #f3dccd;
-  --c-accent-soft-2: #e8c2ab;
-  --c-accent-soft-3: #d6a386;
-  --c-accent-track: #b8735a;
-  --c-accent-contrast: #fffaf5;
+/* ================================================================== */
+/* Papier – wie eine ruhige Buchseite: keine Kästen, feine Linien      */
+/* ================================================================== */
+[data-theme='papier'] {
+  --c-bg: #f7f3ec;
+  --c-surface: #f7f3ec;
+  --c-field: #fffdf9;
+  --c-accent: #9e3f25;
+  --c-accent-hover: #7d311c;
+  --c-accent-soft: #efe3d6;
+  --c-accent-soft-2: #e3cdb8;
+  --c-accent-soft-3: #c99a7a;
+  --c-accent-track: #c4846a;
+  --c-accent-contrast: #fdfaf5;
   --c-on-accent: #ffffff;
-  --c-on-accent-muted: #f8e1d5;
-  --c-on-soft: #6b3a28;
-  --c-text: #3a2a22;
-  --c-text-muted: #75594a;
-  --c-text-label: #5c4538;
-  --c-icon-muted: #9e8272;
-  --c-line: #ecdccd;
-  --c-line-strong: #dcc5b1;
-  --c-track: #e6d3c3;
-  --c-drop-bg: #fbefe6;
-  --c-drop-border: #dcb39c;
-  --c-drop-text: #7a5141;
-  --shadow: 74 44 30;
-  --serif-soft: 100;
-  --font-serif: 'Fraunces Soft', 'Fraunces Variable', Georgia, serif;
-  --r-input: 14px;
-  --r-button: 18px;
-  --r-card: 20px;
-  --r-panel: 24px;
-  --r-hero: 26px;
+  --c-on-accent-muted: #f6dccf;
+  --c-on-soft: #6e2c18;
+  --c-text: #1d1a17;
+  --c-text-muted: #5f574e;
+  --c-text-label: #403a33;
+  --c-icon-muted: #8d8478;
+  --c-line: #ddd3c5;
+  --c-line-strong: #c4b6a2;
+  --c-track: #ddd3c5;
+  --c-drop-bg: #f2ece2;
+  --c-drop-border: #b8a990;
+  --c-drop-text: #5d4e3a;
+  --shadow: 40 30 20;
+  --title-weight: 380;
+  --r-input: 3px;
+  --r-button: 3px;
+  --r-card: 2px;
+  --r-panel: 2px;
+  --r-hero: 3px;
+}
+:root[data-theme='papier'] .title-xl {
+  font-size: 40px;
+  letter-spacing: -0.01em;
+}
+:root[data-theme='papier'] .eyebrow,
+:root[data-theme='papier'] .section-title {
+  letter-spacing: 0.2em;
+}
+:root[data-theme='papier'] .section-title {
+  color: var(--c-accent);
+}
+/* Flächen werden zu Linien */
+:root[data-theme='papier'] .panel,
+:root[data-theme='papier'] .notice,
+:root[data-theme='papier'] .install {
+  background: transparent;
+  border: 1px solid var(--c-line-strong);
+}
+:root[data-theme='papier'] .groups ul {
+  gap: 0;
+}
+:root[data-theme='papier'] .row {
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--c-line-strong);
+  padding-left: 0;
+}
+:root[data-theme='papier'] .groups li:first-child .row,
+:root[data-theme='papier'] .block li:first-child .row {
+  border-top: 1px solid var(--c-line-strong);
+}
+:root[data-theme='papier'] .icon-circle {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-accent);
+}
+:root[data-theme='papier'] .card-continue {
+  background: transparent;
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1px var(--c-text);
+}
+:root[data-theme='papier'] .card-continue:hover {
+  background: var(--c-accent-soft);
+  color: var(--c-text);
+}
+:root[data-theme='papier'] .card-continue .label {
+  color: var(--c-text-muted);
+}
+:root[data-theme='papier'] .card-continue .play {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+:root[data-theme='papier'] .card-continue .track {
+  background: var(--c-line);
+}
+:root[data-theme='papier'] .card-continue .fill {
+  background: var(--c-accent);
+}
+/* Atem-Kreis aus feinen Linien */
+:root[data-theme='papier'] .ring,
+:root[data-theme='papier'] .ring-2 {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-accent-soft-3);
+}
+:root[data-theme='papier'] .ring-3 {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-accent);
+}
+:root[data-theme='papier'] nav[aria-label='Hauptnavigation'] {
+  background: var(--c-bg);
+  border-top-color: var(--c-line-strong);
 }
 
-/* Honig – goldenes Ocker auf Sand */
-[data-theme='honig'] {
-  --c-bg: #f8f1e1;
-  --c-surface: #fffcf3;
-  --c-field: #fffefa;
-  --c-accent: #835812;
-  --c-accent-hover: #67450c;
-  --c-accent-soft: #f2e3c2;
-  --c-accent-soft-2: #e8cf9c;
-  --c-accent-soft-3: #d9b46e;
-  --c-accent-track: #a77d3a;
-  --c-accent-contrast: #fffcf3;
+/* ================================================================== */
+/* Sonnenaufgang – Verlauf von Aprikose zu Rosé, Glas, runde Formen    */
+/* ================================================================== */
+[data-theme='sonnenaufgang'] {
+  --c-bg: #f0cad3; /* dunkelste Stelle des Verlaufs (für die Kontrastprüfung) */
+  --c-surface: #fbeeea;
+  --c-field: #fffaf7;
+  --c-accent: #93344d;
+  --c-accent-hover: #76283d;
+  --c-accent-soft: #fbe0d6;
+  --c-accent-soft-2: #f7c3aa;
+  --c-accent-soft-3: #f19c7d;
+  --c-accent-track: #c8738a;
+  --c-accent-contrast: #fffaf7;
   --c-on-accent: #ffffff;
-  --c-on-accent-muted: #f6e6c6;
-  --c-on-soft: #5e400d;
-  --c-text: #33291b;
-  --c-text-muted: #6f604a;
-  --c-text-label: #554734;
-  --c-icon-muted: #988567;
-  --c-line: #ebdfc6;
-  --c-line-strong: #dccdae;
-  --c-track: #e5d8bc;
-  --c-drop-bg: #fbf3e0;
-  --c-drop-border: #d7bf8c;
-  --c-drop-text: #6e5626;
-  --shadow: 70 52 20;
-}
-
-/* Rosenholz – gedämpftes Rosé, sanfte Schrift, leichte Überschriften */
-[data-theme='rosenholz'] {
-  --c-bg: #f6eeec;
-  --c-surface: #fffaf9;
-  --c-field: #fffdfc;
-  --c-accent: #8b4857;
-  --c-accent-hover: #6f3744;
-  --c-accent-soft: #f1dde0;
-  --c-accent-soft-2: #e5c3c9;
-  --c-accent-soft-3: #d3a2ac;
-  --c-accent-track: #ab6f7c;
-  --c-accent-contrast: #fffafb;
-  --c-on-accent: #ffffff;
-  --c-on-accent-muted: #f6dfe4;
-  --c-on-soft: #66323e;
-  --c-text: #36292b;
-  --c-text-muted: #735e61;
-  --c-text-label: #594548;
-  --c-icon-muted: #9c8487;
-  --c-line: #ecdfdf;
-  --c-line-strong: #dccacb;
-  --c-track: #e5d5d6;
-  --c-drop-bg: #fbf1f1;
-  --c-drop-border: #d9b5bc;
-  --c-drop-text: #74505a;
-  --shadow: 70 40 46;
+  --c-on-accent-muted: #fbdfe6;
+  --c-on-soft: #78283d;
+  --c-text: #3a2128;
+  --c-text-muted: #6a424b;
+  --c-text-label: #55323b;
+  --c-icon-muted: #a0727b;
+  --c-line: #efcfc6;
+  --c-line-strong: #dcaea3;
+  --c-track: #ecc3b9;
+  --c-drop-bg: #fff3ec;
+  --c-drop-border: #e3a596;
+  --c-drop-text: #773a46;
+  --shadow: 120 50 60;
   --serif-soft: 100;
   --font-serif: 'Fraunces Soft', 'Fraunces Variable', Georgia, serif;
   --title-weight: 500;
-  --r-input: 14px;
-  --r-button: 22px;
-  --r-card: 22px;
-  --r-panel: 26px;
-  --r-hero: 28px;
+  --r-input: 16px;
+  --r-button: 999px;
+  --r-card: 26px;
+  --r-panel: 30px;
+  --r-hero: 30px;
+  --glass: rgb(255 255 255 / 0.52);
+  --sunrise: linear-gradient(170deg, #fde7d3 0%, #fbd6c8 35%, #f4cbd0 70%, #ecc8da 100%);
+}
+:root[data-theme='sonnenaufgang'],
+:root[data-theme='sonnenaufgang'] body {
+  background: var(--sunrise) fixed;
+  background-color: #f8d9cc;
+}
+:root[data-theme='sonnenaufgang'] .card,
+:root[data-theme='sonnenaufgang'] .panel,
+:root[data-theme='sonnenaufgang'] .notice,
+:root[data-theme='sonnenaufgang'] .install,
+:root[data-theme='sonnenaufgang'] nav[aria-label='Hauptnavigation'] {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 8px 28px rgb(var(--shadow) / 0.1);
+}
+:root[data-theme='sonnenaufgang'] nav[aria-label='Hauptnavigation'] {
+  border-width: 1px 0 0;
+}
+:root[data-theme='sonnenaufgang'] .icon-circle {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+:root[data-theme='sonnenaufgang'] .card-continue,
+:root[data-theme='sonnenaufgang'] .mini {
+  background: linear-gradient(120deg, #93344d, #a8463f);
+}
+/* Atem-Kreis als aufgehende Sonne */
+:root[data-theme='sonnenaufgang'] .ring {
+  background: radial-gradient(circle, rgb(255 214 180 / 0.9) 0%, rgb(255 214 180 / 0) 70%);
+}
+:root[data-theme='sonnenaufgang'] .ring-2 {
+  background: radial-gradient(circle, rgb(255 190 150 / 0.75) 30%, rgb(255 190 150 / 0) 72%);
+}
+:root[data-theme='sonnenaufgang'] .ring-3 {
+  background: radial-gradient(circle at 45% 38%, #fff4e4 0%, #ffc595 45%, #f2906f 100%);
+  box-shadow: 0 0 60px rgb(255 150 110 / 0.55);
 }
 
-/* Leinen – zurückhaltendes Taupe, viel Ruhe, leichte Überschriften */
-[data-theme='leinen'] {
-  --c-bg: #f3efe9;
-  --c-surface: #fbf9f5;
-  --c-field: #fefdfb;
-  --c-accent: #6b5a4b;
-  --c-accent-hover: #524438;
-  --c-accent-soft: #e8e1d7;
-  --c-accent-soft-2: #d9cfc1;
-  --c-accent-soft-3: #c2b4a2;
-  --c-accent-track: #8c7b6b;
-  --c-accent-contrast: #fbf9f5;
+/* ================================================================== */
+/* Kiesel – warmer Stein, alles sanft aus der Fläche geformt           */
+/* ================================================================== */
+[data-theme='kiesel'] {
+  --c-bg: #ebe3d9;
+  --c-surface: #ebe3d9;
+  --c-field: #f4eee7;
+  --c-accent: #7f4c2b;
+  --c-accent-hover: #653b20;
+  --c-accent-soft: #e2d5c6;
+  --c-accent-soft-2: #d8c4ae;
+  --c-accent-soft-3: #c6a684;
+  --c-accent-track: #a87b5b;
+  --c-accent-contrast: #f4eee7;
   --c-on-accent: #ffffff;
-  --c-on-accent-muted: #e9e1d7;
-  --c-on-soft: #4f4237;
-  --c-text: #312c27;
-  --c-text-muted: #6c645b;
-  --c-text-label: #534b43;
-  --c-icon-muted: #918779;
-  --c-line: #e6e0d6;
-  --c-line-strong: #d6cec2;
-  --c-track: #dfd8cd;
-  --c-drop-bg: #f7f3ed;
-  --c-drop-border: #c9bdad;
-  --c-drop-text: #655748;
-  --shadow: 49 44 39;
-  --title-weight: 450;
+  --c-on-accent-muted: #f2dfd1;
+  --c-on-soft: #5e3a22;
+  --c-text: #33281e;
+  --c-text-muted: #66574a;
+  --c-text-label: #4b3f33;
+  --c-icon-muted: #8b7966;
+  --c-line: #dccfc0;
+  --c-line-strong: #c3b19c;
+  --c-track: #d5c8b8;
+  --c-drop-bg: #e5dcd1;
+  --c-drop-border: #bca68d;
+  --c-drop-text: #5c4836;
+  --shadow: 110 88 64;
+  --serif-soft: 100;
+  --font-serif: 'Fraunces Soft', 'Fraunces Variable', Georgia, serif;
+  --r-input: 18px;
+  --r-button: 24px;
+  --r-card: 26px;
+  --r-panel: 30px;
+  --r-hero: 30px;
+  --raised: 7px 7px 16px rgb(150 128 104 / 0.42), -7px -7px 16px rgb(255 253 249 / 0.85);
+  --pressed: inset 3px 3px 7px rgb(150 128 104 / 0.42), inset -3px -3px 7px rgb(255 253 249 / 0.9);
+}
+:root[data-theme='kiesel'] .card,
+:root[data-theme='kiesel'] .panel,
+:root[data-theme='kiesel'] .notice,
+:root[data-theme='kiesel'] .install,
+:root[data-theme='kiesel'] .card-continue,
+:root[data-theme='kiesel'] .btn-primary {
+  box-shadow: var(--raised);
+}
+:root[data-theme='kiesel'] .groups ul,
+:root[data-theme='kiesel'] .groups {
+  gap: 18px;
+}
+:root[data-theme='kiesel'] .icon-circle,
+:root[data-theme='kiesel'] .input {
+  background: var(--c-surface);
+  box-shadow: var(--pressed);
+}
+:root[data-theme='kiesel'] .input {
+  background: var(--c-field);
+}
+:root[data-theme='kiesel'] nav[aria-label='Hauptnavigation'] {
+  border-top: 0;
+  box-shadow: 0 -6px 18px rgb(150 128 104 / 0.28);
+}
+/* Atem-Kreis wie ein runder Stein in der Fläche */
+:root[data-theme='kiesel'] .ring {
+  background: var(--c-surface);
+  box-shadow: 14px 14px 30px rgb(150 128 104 / 0.45), -14px -14px 30px rgb(255 253 249 / 0.9);
+}
+:root[data-theme='kiesel'] .ring-2 {
+  background: var(--c-surface);
+  box-shadow: inset 8px 8px 18px rgb(150 128 104 / 0.4), inset -8px -8px 18px rgb(255 253 249 / 0.85);
+}
+:root[data-theme='kiesel'] .ring-3 {
+  background: radial-gradient(circle at 40% 35%, #dcc3a6, #b88f6a);
+  box-shadow: 6px 6px 14px rgb(150 128 104 / 0.45), -4px -4px 10px rgb(255 253 249 / 0.6);
 }
 
-/* Abendlicht – dunkel und warm, für Übungen am Abend */
+/* ================================================================== */
+/* Abendlicht – dunkel und warm, nur feine Umrisse, Kerzenschein       */
+/* ================================================================== */
 [data-theme='abendlicht'] {
   color-scheme: dark;
-  --c-bg: #241d19;
-  --c-surface: #30271f;
-  --c-field: #3a3027;
+  --c-bg: #211b17;
+  --c-surface: #2a221d;
+  --c-field: #342a23;
   --c-accent: #e3aa6e;
   --c-accent-hover: #efbf8c;
-  --c-accent-soft: #46382b;
-  --c-accent-soft-2: #5a4634;
+  --c-accent-soft: #41342a;
+  --c-accent-soft-2: #574533;
   --c-accent-soft-3: #76593f;
   --c-accent-track: #a47a50;
   --c-accent-contrast: #2a1f16;
@@ -152,10 +290,10 @@
   --c-text-muted: #c3b19f;
   --c-text-label: #d8c7b5;
   --c-icon-muted: #9a8572;
-  --c-line: #3f342b;
-  --c-line-strong: #574839;
+  --c-line: #3b3029;
+  --c-line-strong: #5a4a3c;
   --c-track: #4a3d32;
-  --c-drop-bg: #362c23;
+  --c-drop-bg: #2f2620;
   --c-drop-border: #7a6048;
   --c-drop-text: #d3bea6;
   --c-error: #f2a28e;
@@ -166,5 +304,72 @@
   --shadow: 0 0 0;
   --serif-soft: 100;
   --font-serif: 'Fraunces Soft', 'Fraunces Variable', Georgia, serif;
-  --title-weight: 500;
+  --title-weight: 400;
+  --r-card: 18px;
+  --r-panel: 22px;
+}
+/* Umrisse statt Flächen */
+:root[data-theme='abendlicht'] .card,
+:root[data-theme='abendlicht'] .panel,
+:root[data-theme='abendlicht'] .notice,
+:root[data-theme='abendlicht'] .install {
+  background: rgb(255 236 214 / 0.025);
+  border: 1px solid var(--c-line-strong);
+}
+:root[data-theme='abendlicht'] .icon-circle {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-accent);
+}
+:root[data-theme='abendlicht'] .section-title {
+  color: var(--c-accent);
+}
+:root[data-theme='abendlicht'] nav[aria-label='Hauptnavigation'] {
+  background: var(--c-bg);
+}
+/* Atem-Kreis wie Kerzenschein */
+:root[data-theme='abendlicht'] .ring {
+  background: radial-gradient(circle, rgb(227 170 110 / 0.16) 0%, rgb(227 170 110 / 0) 70%);
+}
+:root[data-theme='abendlicht'] .ring-2 {
+  background: radial-gradient(circle, rgb(227 170 110 / 0.3) 20%, rgb(227 170 110 / 0.04) 72%);
+}
+:root[data-theme='abendlicht'] .ring-3 {
+  background: radial-gradient(circle at 50% 42%, #f6cf9f 0%, #e3aa6e 50%, #b97c45 100%);
+  box-shadow: 0 0 60px rgb(227 170 110 / 0.45);
+}
+
+/* ================================================================== */
+/* Vorschau-Kacheln im Verwaltungsbereich: Formen andeuten             */
+/* ================================================================== */
+.tile[data-theme='papier'] .mock-card {
+  background: transparent;
+  border-block: 1px solid var(--c-line-strong);
+  border-radius: 0;
+}
+.tile[data-theme='papier'] .mock-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-accent);
+}
+.tile[data-theme='sonnenaufgang'],
+.tile[data-theme='sonnenaufgang'] .mock {
+  background: var(--sunrise);
+}
+.tile[data-theme='sonnenaufgang'] .mock-card {
+  background: var(--glass);
+}
+.tile[data-theme='sonnenaufgang'] .mock-hero {
+  background: linear-gradient(120deg, #93344d, #a8463f);
+  border-radius: 999px;
+}
+.tile[data-theme='kiesel'] .mock-card,
+.tile[data-theme='kiesel'] .mock-hero {
+  box-shadow: 4px 4px 9px rgb(150 128 104 / 0.42), -4px -4px 9px rgb(255 253 249 / 0.85);
+}
+.tile[data-theme='abendlicht'] .mock-card {
+  background: transparent;
+  border: 1px solid var(--c-line-strong);
+}
+.tile[data-theme='abendlicht'] .mock-dot {
+  background: #e3aa6e;
+  box-shadow: 0 0 10px rgb(227 170 110 / 0.7);
 }

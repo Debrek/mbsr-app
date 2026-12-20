@@ -12,12 +12,11 @@ export interface Theme {
 }
 
 export const THEMES: Theme[] = [
-  { id: 'salbei', name: 'Salbei', note: 'Ruhiges Grün auf Creme – das Original', bar: '#4A6349' },
-  { id: 'terrakotta', name: 'Terrakotta', note: 'Warme Tonerde, weiche Formen', bar: '#9A4C33' },
-  { id: 'honig', name: 'Honig', note: 'Goldenes Ocker auf hellem Sand', bar: '#835812' },
-  { id: 'rosenholz', name: 'Rosenholz', note: 'Gedämpftes Rosé, sanft und leicht', bar: '#8B4857' },
-  { id: 'leinen', name: 'Leinen', note: 'Zurückhaltendes Taupe, sehr schlicht', bar: '#6B5A4B' },
-  { id: 'abendlicht', name: 'Abendlicht', note: 'Dunkel und warm – angenehm am Abend', bar: '#241D19' },
+  { id: 'salbei', name: 'Salbei', note: 'Grün auf Creme, sanfte Karten – das Original', bar: '#4A6349' },
+  { id: 'papier', name: 'Papier', note: 'Wie eine Buchseite: feine Linien, keine Kästen', bar: '#F7F3EC' },
+  { id: 'sonnenaufgang', name: 'Sonnenaufgang', note: 'Warmer Verlauf, Glas und runde Formen', bar: '#FDE7D3' },
+  { id: 'kiesel', name: 'Kiesel', note: 'Warmer Stein, alles sanft geformt', bar: '#EBE3D9' },
+  { id: 'abendlicht', name: 'Abendlicht', note: 'Dunkel, feine Umrisse, Kerzenschein', bar: '#211B17' },
 ];
 
 export const DEFAULT_THEME = 'salbei';
