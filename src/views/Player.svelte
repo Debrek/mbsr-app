@@ -85,7 +85,7 @@
 
     <p class="status" role="status">
       {#if !hasAudio}
-        Für diese Beispiel-Übung gibt es noch keine Aufnahme. Probier „02 Body Scan“ oder „08 Stopp-Methode“.
+        Für diese Übung gibt es noch keine Aufnahme.
       {:else if error}
         {error}
       {:else if loading}

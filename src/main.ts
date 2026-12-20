@@ -8,7 +8,9 @@ import { mount } from 'svelte';
 import App from './App.svelte';
 import { initOffline } from './lib/offline.svelte';
 import { setupPwa } from './pwa';
+import { startCourse } from './lib/course.svelte';
 
+startCourse();
 mount(App, { target: document.getElementById('app')! });
 initOffline();
 setupPwa();

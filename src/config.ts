@@ -11,4 +11,12 @@ export const config = {
   appEyebrow: 'MBSR · Achtsamkeitskurs',
   /** Name der App auf dem Home-Bildschirm */
   appName: 'Achtsamkeit',
+
+  /**
+   * Supabase (Etappe 5). Beide Werte sind öffentlich und dürfen im Code stehen –
+   * geschützt wird über den Kurs-Code und die Regeln in der Datenbank.
+   * Leer = Demo-Modus mit Beispieldaten (ohne Kurs-Code).
+   */
+  supabaseUrl: 'https://sozcurpoquhojqpttskw.supabase.co',
+  supabasePublishableKey: 'sb_publishable_uSoFtTMjaXGy3xFL3HH3Rw_WfT9oh-s',
 } as const;

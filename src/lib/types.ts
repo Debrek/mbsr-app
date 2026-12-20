@@ -20,6 +20,7 @@ export interface Recording {
    * direkt im Tipp-Ereignis starten kann – iOS verlangt das.
    */
   audioUrl?: string;
+  sizeBytes?: number;
 }
 
 export interface Catalog {

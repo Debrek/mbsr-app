@@ -9,13 +9,14 @@
   import CourseInfo from './views/CourseInfo.svelte';
   import { router } from './lib/router.svelte';
   import { player } from './lib/player.svelte';
-  import { loadCatalog } from './lib/catalog';
+  import { course, retry } from './lib/course.svelte';
+  import CodeEntry from './views/CodeEntry.svelte';
+  import Notice from './components/Notice.svelte';
   import { config } from './config';
 
-  const catalogPromise = loadCatalog();
-
-  let onPlayer = $derived(router.route.name === 'player');
-  let showMini = $derived(!!player.current && !onPlayer);
+  let ready = $derived(course.status === 'ready' && !!course.catalog);
+  let onPlayer = $derived(ready && router.route.name === 'player');
+  let showMini = $derived(ready && !!player.current && !onPlayer);
 
   // Beim Seitenwechsel: nach oben scrollen, Fokus auf die Überschrift, Tab-Titel setzen
   let firstRender = true;
@@ -37,25 +38,30 @@
 <!-- --dock: Platz für den Mini-Player über den Tabs -->
 <div class="shell" style:--dock={showMini ? '72px' : '0px'}>
   <main class={{ full: onPlayer }}>
-    {#await catalogPromise}
+    {#if course.status === 'loading'}
       <p class="muted loading">Einen Moment …</p>
-    {:then catalog}
+    {:else if course.status === 'need-code'}
+      <CodeEntry />
+    {:else if course.status === 'error' || !course.catalog}
+      <div class="error">
+        <Notice icon="info" title="Gerade keine Verbindung" text="Die Übungen konnten nicht geladen werden. Bitte prüf dein Internet." />
+        <button class="btn btn-primary" onclick={retry}>Noch einmal versuchen</button>
+      </div>
+    {:else}
       {#if router.route.name === 'player'}
-        <Player {catalog} id={router.route.id} />
+        <Player catalog={course.catalog} id={router.route.id} />
       {:else if router.route.name === 'offline'}
-        <Offline {catalog} />
+        <Offline catalog={course.catalog} />
       {:else if router.route.name === 'info'}
-        <CourseInfo {catalog} />
+        <CourseInfo catalog={course.catalog} />
       {:else}
-        <ExerciseList {catalog} />
+        <ExerciseList catalog={course.catalog} />
       {/if}
-    {:catch}
-      <p class="loading">Die Übungen konnten gerade nicht geladen werden. Bitte versuch es gleich noch einmal.</p>
-    {/await}
+    {/if}
   </main>
 
   <Toast />
-  {#if !onPlayer}
+  {#if ready && !onPlayer}
     {#if showMini}<MiniPlayer />{/if}
     <TabBar />
   {/if}
@@ -75,6 +81,12 @@
     flex-direction: column;
     padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  }
+  .error {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 40px;
   }
   .loading {
     padding-top: 40px;
