@@ -2,7 +2,7 @@
   import PageHeader from '../components/PageHeader.svelte';
   import { config } from '../config';
   import { course, submitCode } from '../lib/course.svelte';
-  import { href } from '../lib/router.svelte';
+  import LegalLinks from '../components/LegalLinks.svelte';
 
   let code = $state('');
   let busy = $state(false);
@@ -46,7 +46,7 @@
   </form>
 
   <p class="hint muted">Du hast einen Link bekommen? Dann öffne ihn einfach – der Code wird automatisch übernommen.</p>
-  <p class="admin-link"><a href={href.admin}>Für die Kursleitung</a></p>
+  <LegalLinks />
 </div>
 
 <style>
@@ -71,20 +71,6 @@
   }
   .btn {
     margin-top: 16px;
-  }
-  .admin-link {
-    margin-top: 32px;
-    text-align: center;
-  }
-  .admin-link a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch);
-    padding: 0 8px;
-    font: 500 14px/1 var(--font-sans);
-    color: var(--c-text-muted);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .hint {
     margin-top: 20px;

@@ -8,6 +8,8 @@
   import { player } from '../lib/player.svelte';
   import { offline } from '../lib/offline.svelte';
   import Notice from '../components/Notice.svelte';
+  import InstallHint from '../components/InstallHint.svelte';
+  import { showInstallCard } from '../lib/install.svelte';
   import type { Catalog } from '../lib/types';
 
   let { catalog }: { catalog: Catalog } = $props();
@@ -36,6 +38,10 @@
     </div>
   {/if}
 
+  {#if showInstallCard()}
+    <div class="install-card"><InstallHint /></div>
+  {/if}
+
   {#if last}
     <div class="continue">
       <ContinueCard recording={last.recording} positionSec={last.positionSec} />
@@ -62,6 +68,7 @@
 
 <style>
   .continue,
+  .install-card,
   .offline-note {
     margin-top: 24px;
   }

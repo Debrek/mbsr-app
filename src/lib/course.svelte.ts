@@ -182,3 +182,8 @@ export function adoptCode(code: string) {
 export function refreshCourse() {
   if (!demoMode && storedCode()) refresh();
 }
+
+/** Der auf diesem Gerät gespeicherte Kurs-Code (für die Installationshilfe) */
+export function currentCode(): string {
+  return demoMode ? '' : storedCode();
+}

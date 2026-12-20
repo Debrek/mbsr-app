@@ -12,7 +12,9 @@
     | 'grip'
     | 'upload'
     | 'close'
-    | 'trash';
+    | 'trash'
+    | 'share'
+    | 'plus-square';
 </script>
 
 <script lang="ts">
@@ -65,6 +67,10 @@
       <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3" />
     {:else if name === 'close'}
       <path d="M6 6l12 12M18 6L6 18" />
+    {:else if name === 'share'}
+      <path d="M12 3v12M8 7l4-4 4 4M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" />
+    {:else if name === 'plus-square'}
+      <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M12 8v8M8 12h8" />
     {:else if name === 'info'}
       <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
     {/if}

@@ -4,13 +4,17 @@
  */
 export const config = {
   /** Name der Kursleiterin, z. B. „Maria Muster“ */
-  leaderName: '[Name der Kursleiterin]',
+  leaderName: 'Regina Gassmann',
   /** Name des Kurses, z. B. „MBSR Frühjahr 2027“ – erscheint u. a. auf dem Sperrbildschirm */
-  courseName: '[Kursname]',
+  courseName: 'MBSR',
   /** Kleine Zeile über der Überschrift auf der Startseite */
   appEyebrow: 'MBSR · Achtsamkeitskurs',
-  /** Name der App auf dem Home-Bildschirm */
-  appName: 'Achtsamkeit',
+  /** Name der App auf dem Home-Bildschirm (kurz halten, sonst wird er abgeschnitten) */
+  appName: 'MBSR Lorch',
+
+  /** Impressum und Datenschutzerklärung der Praxis-Homepage */
+  impressumUrl: 'https://www.yoga-lorch.de/about/',
+  homepagePrivacyUrl: 'https://www.yoga-lorch.de/j/privacy',
 
   /**
    * Supabase (Etappe 5). Beide Werte sind öffentlich und dürfen im Code stehen –

@@ -7,6 +7,7 @@
   import Player from './views/Player.svelte';
   import Offline from './views/Offline.svelte';
   import CourseInfo from './views/CourseInfo.svelte';
+  import Privacy from './views/Privacy.svelte';
   import { router } from './lib/router.svelte';
   import { player } from './lib/player.svelte';
   import { course, retry } from './lib/course.svelte';
@@ -16,9 +17,11 @@
 
   // Verwaltungsbereich: eigener Teil ohne Kurs-Code, wird erst bei Bedarf geladen
   let onAdmin = $derived(router.route.name === 'admin');
+  // Datenschutz: auch ohne Kurs-Code lesbar
+  let onPrivacy = $derived(router.route.name === 'privacy');
   const loadAdmin = () => import('./admin/AdminApp.svelte');
 
-  let ready = $derived(course.status === 'ready' && !!course.catalog && !onAdmin);
+  let ready = $derived(course.status === 'ready' && !!course.catalog && !onAdmin && !onPrivacy);
   let onPlayer = $derived(ready && router.route.name === 'player');
   let showMini = $derived(ready && !!player.current && !onPlayer);
 
@@ -34,7 +37,9 @@
             ? `Kursinfo – ${config.appName}`
             : name === 'admin'
               ? `Kursleitung – ${config.appName}`
-              : 'Deine Übungen';
+              : name === 'privacy'
+                ? `Datenschutz – ${config.appName}`
+                : 'Deine Übungen';
     }
     if (firstRender) {
       firstRender = false;
@@ -48,7 +53,9 @@
 <!-- --dock: Platz für den Mini-Player über den Tabs -->
 <div class="shell" style:--dock={showMini ? '72px' : '0px'}>
   <main class={{ full: onPlayer, bare: !ready }}>
-    {#if onAdmin}
+    {#if onPrivacy}
+      <Privacy />
+    {:else if onAdmin}
       {#await loadAdmin()}
         <p class="muted loading">Einen Moment …</p>
       {:then { default: AdminApp }}

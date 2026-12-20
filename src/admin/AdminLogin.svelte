@@ -3,6 +3,7 @@
   import { config } from '../config';
   import { href } from '../lib/router.svelte';
   import { signIn } from './admin.svelte';
+  import LegalLinks from '../components/LegalLinks.svelte';
 
   let password = $state('');
   let message = $state('');
@@ -40,6 +41,7 @@
   </form>
 
   <p class="back"><a href={href.list}>Zurück zu den Übungen</a></p>
+  <LegalLinks admin={false} />
 </div>
 
 <style>

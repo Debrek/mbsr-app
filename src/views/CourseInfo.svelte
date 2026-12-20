@@ -2,7 +2,9 @@
   import PageHeader from '../components/PageHeader.svelte';
   import { config } from '../config';
   import type { Catalog } from '../lib/types';
-  import { href } from '../lib/router.svelte';
+  import InstallHint from '../components/InstallHint.svelte';
+  import LegalLinks from '../components/LegalLinks.svelte';
+  import { install } from '../lib/install.svelte';
 
   let { catalog }: { catalog: Catalog } = $props();
 
@@ -22,7 +24,10 @@
       <p>{p}</p>
     {/each}
   </article>
-  <p class="admin-link"><a href={href.admin}>Für die Kursleitung</a></p>
+  {#if !install.installed}
+    <div class="install"><InstallHint variant="section" /></div>
+  {/if}
+  <LegalLinks />
 </div>
 
 <style>
@@ -32,19 +37,8 @@
     flex-direction: column;
     gap: 14px;
   }
-  .admin-link {
-    margin-top: 24px;
-    text-align: center;
-  }
-  .admin-link a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch);
-    padding: 0 8px;
-    font: 500 14px/1 var(--font-sans);
-    color: var(--c-text-muted);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .install {
+    margin-top: 16px;
   }
   article p {
     font: 400 16px/1.55 var(--font-sans);
