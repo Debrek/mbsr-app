@@ -85,13 +85,20 @@ button {
 }
 
 .title-xl {
-  font: 600 34px/1.15 var(--font-serif);
+  font: var(--title-weight) 34px/1.15 var(--font-serif);
 }
 .title-l {
-  font: 600 30px/1.2 var(--font-serif);
+  font: var(--title-weight) 30px/1.2 var(--font-serif);
 }
 .title-m {
-  font: 600 19px/1.2 var(--font-serif);
+  font: var(--title-weight) 19px/1.2 var(--font-serif);
+}
+/* Überschriften-Schrift: weiche Formen, wenn das Design es will */
+.title-xl,
+.title-l,
+.title-m,
+.serif {
+  font-variation-settings: 'SOFT' var(--serif-soft);
 }
 
 .muted {
@@ -124,7 +131,7 @@ button {
   min-height: var(--touch);
   padding: 0 16px;
   border-radius: var(--r-input);
-  background: var(--c-white);
+  background: var(--c-field);
   color: var(--c-accent);
   font-size: 14px;
 }
@@ -164,7 +171,7 @@ button {
   padding: 0 12px;
   border: 1px solid var(--c-line-strong);
   border-radius: var(--r-input);
-  background: var(--c-white);
+  background: var(--c-field);
   font: 400 16px/1.2 var(--font-sans); /* 16px: iOS zoomt sonst beim Antippen */
   color: var(--c-text);
 }

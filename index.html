@@ -13,6 +13,13 @@
     <meta name="apple-mobile-web-app-title" content="%APP_NAME%" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <title>Deine Übungen</title>
+    <!-- Gewähltes Design sofort setzen (vor dem ersten Bild), sonst blitzt kurz das Standard-Design auf -->
+    <script>
+      try {
+        var t = localStorage.getItem('mbsr:theme');
+        if (t && t !== 'salbei' && /^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

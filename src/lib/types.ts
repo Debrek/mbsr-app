@@ -24,6 +24,8 @@ export interface Recording {
 }
 
 export interface Catalog {
+  /** Design, das die Kursleitung gewählt hat (siehe lib/theme.ts) */
+  theme?: string;
   categories: Category[];
   recordings: Recording[];
   courseInfo: string;

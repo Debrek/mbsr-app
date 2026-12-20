@@ -244,7 +244,7 @@
   }
   .msg {
     font: 500 14px/1.4 var(--font-sans);
-    color: #8f3b2e;
+    color: var(--c-error);
   }
   .actions {
     display: flex;
@@ -259,11 +259,12 @@
     min-height: 48px;
   }
   .danger {
-    background: #8f3b2e;
-    color: var(--c-white);
+    background: var(--c-danger);
+    color: var(--c-on-danger);
   }
   .danger:hover {
-    background: #74291e;
+    background: var(--c-danger-hover);
+    color: var(--c-on-danger);
   }
   .delete {
     align-self: flex-start;
@@ -271,7 +272,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: #8f3b2e;
+    color: var(--c-error);
     font: 600 14px/1 var(--font-sans);
     text-decoration: underline;
     text-underline-offset: 3px;

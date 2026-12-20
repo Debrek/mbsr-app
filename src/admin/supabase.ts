@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { config } from '../config';
+import { ADMIN_AUTH_KEY } from '../lib/leader';
 
 /**
  * Supabase-Zugang für den Verwaltungsbereich. Wird nur geladen, wenn jemand
@@ -8,7 +9,7 @@ import { config } from '../config';
  */
 export const supabase = createClient(config.supabaseUrl, config.supabasePublishableKey, {
   auth: {
-    storageKey: 'mbsr-admin-auth',
+    storageKey: ADMIN_AUTH_KEY,
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: false,

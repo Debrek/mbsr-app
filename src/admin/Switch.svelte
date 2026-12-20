@@ -40,7 +40,7 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--c-white);
+    background: var(--c-accent-contrast);
     transition: transform 0.2s var(--ease);
   }
   .sw[aria-checked='true'] span {

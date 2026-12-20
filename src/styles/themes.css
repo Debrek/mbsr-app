@@ -1,0 +1,170 @@
+/*
+ * Designs zum Umschalten (Kursleitung → „Aussehen“). „Salbei“ ist der Grundstil aus tokens.css.
+ * Jedes Design überschreibt nur Variablen. Kontraste geprüft: Text ≥ 4,5:1, Symbole ≥ 3:1.
+ * Gesetzt wird es über <html data-theme="…">; Vorschauen setzen data-theme auf ein Kästchen.
+ */
+
+/* Terrakotta – warmer Ton, weiche Schrift, rundere Ecken */
+[data-theme='terrakotta'] {
+  --c-bg: #f6ece2;
+  --c-surface: #fff9f3;
+  --c-field: #fffdfa;
+  --c-accent: #9a4c33;
+  --c-accent-hover: #7c3b27;
+  --c-accent-soft: #f3dccd;
+  --c-accent-soft-2: #e8c2ab;
+  --c-accent-soft-3: #d6a386;
+  --c-accent-track: #b8735a;
+  --c-accent-contrast: #fffaf5;
+  --c-on-accent: #ffffff;
+  --c-on-accent-muted: #f8e1d5;
+  --c-on-soft: #6b3a28;
+  --c-text: #3a2a22;
+  --c-text-muted: #75594a;
+  --c-text-label: #5c4538;
+  --c-icon-muted: #9e8272;
+  --c-line: #ecdccd;
+  --c-line-strong: #dcc5b1;
+  --c-track: #e6d3c3;
+  --c-drop-bg: #fbefe6;
+  --c-drop-border: #dcb39c;
+  --c-drop-text: #7a5141;
+  --shadow: 74 44 30;
+  --serif-soft: 100;
+  --font-serif: 'Fraunces Soft', 'Fraunces Variable', Georgia, serif;
+  --r-input: 14px;
+  --r-button: 18px;
+  --r-card: 20px;
+  --r-panel: 24px;
+  --r-hero: 26px;
+}
+
+/* Honig – goldenes Ocker auf Sand */
+[data-theme='honig'] {
+  --c-bg: #f8f1e1;
+  --c-surface: #fffcf3;
+  --c-field: #fffefa;
+  --c-accent: #835812;
+  --c-accent-hover: #67450c;
+  --c-accent-soft: #f2e3c2;
+  --c-accent-soft-2: #e8cf9c;
+  --c-accent-soft-3: #d9b46e;
+  --c-accent-track: #a77d3a;
+  --c-accent-contrast: #fffcf3;
+  --c-on-accent: #ffffff;
+  --c-on-accent-muted: #f6e6c6;
+  --c-on-soft: #5e400d;
+  --c-text: #33291b;
+  --c-text-muted: #6f604a;
+  --c-text-label: #554734;
+  --c-icon-muted: #988567;
+  --c-line: #ebdfc6;
+  --c-line-strong: #dccdae;
+  --c-track: #e5d8bc;
+  --c-drop-bg: #fbf3e0;
+  --c-drop-border: #d7bf8c;
+  --c-drop-text: #6e5626;
+  --shadow: 70 52 20;
+}
+
+/* Rosenholz – gedämpftes Rosé, sanfte Schrift, leichte Überschriften */
+[data-theme='rosenholz'] {
+  --c-bg: #f6eeec;
+  --c-surface: #fffaf9;
+  --c-field: #fffdfc;
+  --c-accent: #8b4857;
+  --c-accent-hover: #6f3744;
+  --c-accent-soft: #f1dde0;
+  --c-accent-soft-2: #e5c3c9;
+  --c-accent-soft-3: #d3a2ac;
+  --c-accent-track: #ab6f7c;
+  --c-accent-contrast: #fffafb;
+  --c-on-accent: #ffffff;
+  --c-on-accent-muted: #f6dfe4;
+  --c-on-soft: #66323e;
+  --c-text: #36292b;
+  --c-text-muted: #735e61;
+  --c-text-label: #594548;
+  --c-icon-muted: #9c8487;
+  --c-line: #ecdfdf;
+  --c-line-strong: #dccacb;
+  --c-track: #e5d5d6;
+  --c-drop-bg: #fbf1f1;
+  --c-drop-border: #d9b5bc;
+  --c-drop-text: #74505a;
+  --shadow: 70 40 46;
+  --serif-soft: 100;
+  --font-serif: 'Fraunces Soft', 'Fraunces Variable', Georgia, serif;
+  --title-weight: 500;
+  --r-input: 14px;
+  --r-button: 22px;
+  --r-card: 22px;
+  --r-panel: 26px;
+  --r-hero: 28px;
+}
+
+/* Leinen – zurückhaltendes Taupe, viel Ruhe, leichte Überschriften */
+[data-theme='leinen'] {
+  --c-bg: #f3efe9;
+  --c-surface: #fbf9f5;
+  --c-field: #fefdfb;
+  --c-accent: #6b5a4b;
+  --c-accent-hover: #524438;
+  --c-accent-soft: #e8e1d7;
+  --c-accent-soft-2: #d9cfc1;
+  --c-accent-soft-3: #c2b4a2;
+  --c-accent-track: #8c7b6b;
+  --c-accent-contrast: #fbf9f5;
+  --c-on-accent: #ffffff;
+  --c-on-accent-muted: #e9e1d7;
+  --c-on-soft: #4f4237;
+  --c-text: #312c27;
+  --c-text-muted: #6c645b;
+  --c-text-label: #534b43;
+  --c-icon-muted: #918779;
+  --c-line: #e6e0d6;
+  --c-line-strong: #d6cec2;
+  --c-track: #dfd8cd;
+  --c-drop-bg: #f7f3ed;
+  --c-drop-border: #c9bdad;
+  --c-drop-text: #655748;
+  --shadow: 49 44 39;
+  --title-weight: 450;
+}
+
+/* Abendlicht – dunkel und warm, für Übungen am Abend */
+[data-theme='abendlicht'] {
+  color-scheme: dark;
+  --c-bg: #241d19;
+  --c-surface: #30271f;
+  --c-field: #3a3027;
+  --c-accent: #e3aa6e;
+  --c-accent-hover: #efbf8c;
+  --c-accent-soft: #46382b;
+  --c-accent-soft-2: #5a4634;
+  --c-accent-soft-3: #76593f;
+  --c-accent-track: #a47a50;
+  --c-accent-contrast: #2a1f16;
+  --c-on-accent: #2a1f16;
+  --c-on-accent-muted: #5a3f26;
+  --c-on-soft: #efd2b3;
+  --c-text: #f2e7da;
+  --c-text-muted: #c3b19f;
+  --c-text-label: #d8c7b5;
+  --c-icon-muted: #9a8572;
+  --c-line: #3f342b;
+  --c-line-strong: #574839;
+  --c-track: #4a3d32;
+  --c-drop-bg: #362c23;
+  --c-drop-border: #7a6048;
+  --c-drop-text: #d3bea6;
+  --c-error: #f2a28e;
+  --c-error-line: #e48a74;
+  --c-danger: #e8917b;
+  --c-danger-hover: #f0a894;
+  --c-on-danger: #2a1712;
+  --shadow: 0 0 0;
+  --serif-soft: 100;
+  --font-serif: 'Fraunces Soft', 'Fraunces Variable', Georgia, serif;
+  --title-weight: 500;
+}

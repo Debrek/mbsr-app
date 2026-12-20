@@ -43,7 +43,7 @@
     border-radius: var(--r-card);
     background: var(--c-accent);
     color: var(--c-on-accent);
-    box-shadow: 0 6px 20px rgb(43 43 38 / 0.16);
+    box-shadow: 0 6px 20px rgb(var(--shadow) / 0.16);
     overflow: hidden;
     animation: rise 0.25s var(--ease);
   }
@@ -67,7 +67,8 @@
     color: var(--c-on-accent);
   }
   .title {
-    font: 600 16px/1.2 var(--font-serif);
+    font: var(--title-weight) 16px/1.2 var(--font-serif);
+    font-variation-settings: 'SOFT' var(--serif-soft);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -88,7 +89,7 @@
     border-radius: 50%;
   }
   .pp {
-    background: var(--c-white);
+    background: var(--c-accent-contrast);
     color: var(--c-accent);
   }
   .x {
@@ -99,7 +100,7 @@
     color: var(--c-on-accent);
   }
   :focus-visible {
-    outline-color: var(--c-white);
+    outline-color: var(--c-accent-contrast);
   }
   .track {
     position: absolute;
@@ -112,6 +113,6 @@
   .fill {
     display: block;
     height: 3px;
-    background: var(--c-white);
+    background: var(--c-accent-contrast);
   }
 </style>

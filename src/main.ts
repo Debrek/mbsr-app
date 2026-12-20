@@ -2,6 +2,7 @@
 import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/inter/wght.css';
 import './styles/tokens.css';
+import './styles/themes.css';
 import './styles/base.css';
 
 import { mount } from 'svelte';

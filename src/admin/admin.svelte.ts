@@ -6,7 +6,8 @@
 import * as tus from 'tus-js-client';
 import { config } from '../config';
 import { showToast } from '../lib/toast.svelte';
-import { adoptCode, refreshCourse } from '../lib/course.svelte';
+import { adoptCode, course, refreshCourse } from '../lib/course.svelte';
+import { applyTheme, currentTheme } from '../lib/theme';
 import { AUDIO_BUCKET, storageUploadUrl, supabase } from './supabase';
 
 export interface AdminCategory {
@@ -30,6 +31,7 @@ export interface AdminRecording {
 export interface AdminSettings {
   course_code: string;
   course_info: string;
+  theme: string;
 }
 
 type Phase = 'checking' | 'login' | 'not-admin' | 'ready' | 'error';
@@ -142,11 +144,12 @@ export async function loadAll() {
       .from('recordings')
       .select('id, title, category_id, description, duration_sec, size_bytes, storage_path, sort, visible')
       .order('sort'),
-    supabase.from('settings').select('course_code, course_info').eq('id', 1).single(),
+    supabase.from('settings').select('course_code, course_info, theme').eq('id', 1).single(),
   ]);
   admin.categories = check(cats) as AdminCategory[];
   admin.recordings = check(recs) as AdminRecording[];
   admin.settings = check(settings) as AdminSettings;
+  applyTheme(admin.settings.theme);
   // Auf dem Gerät der Kursleitung funktioniert die Teilnehmer-Ansicht dann ohne Code-Eingabe
   adoptCode(admin.settings.course_code);
 }
@@ -455,12 +458,38 @@ export async function saveCourseCode(code: string): Promise<boolean> {
   return ok;
 }
 
+/** Einstellung speichern. Prüft, dass wirklich gespeichert wurde (sonst: nicht als Kursleitung angemeldet). */
+async function saveSetting(patch: Partial<AdminSettings>) {
+  const rows = check(
+    await supabase
+      .from('settings')
+      .update({ ...patch, updated_at: new Date().toISOString() })
+      .eq('id', 1)
+      .select('id'),
+  ) as unknown[];
+  if (!rows.length) throw Object.assign(new Error('not admin'), { status: 401 });
+  if (admin.settings) Object.assign(admin.settings, patch);
+}
+
+/** Kursinfo speichern – auch direkt von der Kursinfo-Seite aus (ohne geladenen Verwaltungsbereich) */
 export async function saveCourseInfo(text: string): Promise<boolean> {
-  const ok = await attempt(async () => {
-    check(await supabase.from('settings').update({ course_info: text, updated_at: new Date().toISOString() }).eq('id', 1));
-    admin.settings!.course_info = text;
-  });
-  if (ok) changed();
+  const ok = await attempt(() => saveSetting({ course_info: text }));
+  if (ok) {
+    if (course.catalog) course.catalog.courseInfo = text; // sofort sichtbar
+    changed();
+  }
+  return ok;
+}
+
+/** Design wählen: sofort zeigen, dann für alle speichern */
+export async function saveTheme(id: string): Promise<boolean> {
+  const before = admin.settings?.theme ?? currentTheme();
+  applyTheme(id);
+  const ok = await attempt(() => saveSetting({ theme: id }), () => applyTheme(before));
+  if (ok) {
+    if (course.catalog) course.catalog.theme = id;
+    changed();
+  }
   return ok;
 }
 

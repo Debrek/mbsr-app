@@ -1,12 +1,25 @@
+/* Weiche Variante der Überschriften-Schrift (für einige Designs) – nur lateinische Zeichen */
+@font-face {
+  font-family: 'Fraunces Soft';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /*
  * Design-Werte aus design-referenz/ – nur hier ändern.
  * Kontraste geprüft: alle Textfarben ≥ 4,5:1 auf ihren Flächen.
  */
-:root {
+/* [data-theme]: jede Design-Vorschau startet mit diesen Grundwerten (themes.css überschreibt) */
+:root,
+[data-theme] {
   /* Flächen */
   --c-bg: #f6f1e7;
   --c-surface: #fffdf8;
   --c-white: #ffffff;
+  --c-field: #ffffff; /* Eingabefelder, helle Knöpfe */
 
   /* Akzent */
   --c-accent: #4a6349;
@@ -17,6 +30,8 @@
   --c-accent-track: #6e8a6c; /* Fortschritt auf Akzentfläche */
   --c-on-accent: #ffffff;
   --c-on-accent-muted: #dce6d6;
+  --c-accent-contrast: #ffffff; /* Fläche auf Akzent: Play-Kreis, Fortschritt, Schalter-Knopf */
+  --c-on-soft: #4f5b4b; /* Text auf hellgrüner Fläche */
 
   /* Text */
   --c-text: #2b2b26;
@@ -29,6 +44,16 @@
   --c-line-strong: #d9d1bf;
   --c-track: #ded7c7; /* Fortschrittsbalken-Hintergrund */
 
+  /* Fehler / Löschen */
+  --c-error: #8f3b2e;
+  --c-error-line: #a5493b;
+  --c-danger: #8f3b2e;
+  --c-danger-hover: #74291e;
+  --c-on-danger: #ffffff;
+
+  /* Schatten (RGB ohne Deckkraft) */
+  --shadow: 43 43 38;
+
   /* Upload-Feld (Kursleitung) */
   --c-drop-bg: #f3f6ef;
   --c-drop-border: #b9c7b2;
@@ -37,6 +62,8 @@
   /* Schrift */
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --title-weight: 600;
+  --serif-soft: 0; /* 100 = weichere Formen (nur mit „Fraunces Soft“) */
 
   /* Ecken */
   --r-input: 12px;

@@ -6,7 +6,7 @@
   import AccessCard from './AccessCard.svelte';
   import AdminLogin from './AdminLogin.svelte';
   import CategoryList from './CategoryList.svelte';
-  import CourseInfoEditor from './CourseInfoEditor.svelte';
+  import ThemePicker from './ThemePicker.svelte';
   import RecordingList from './RecordingList.svelte';
   import UploadForm from './UploadForm.svelte';
   import { admin, initAdmin, loadAll, reload, signOut } from './admin.svelte';
@@ -41,7 +41,12 @@
     <AccessCard />
     <RecordingList />
     <CategoryList />
-    <CourseInfoEditor />
+    <ThemePicker />
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title" class="title-m">Kursinfo</h2>
+      <p class="muted small">Den Begrüßungs- und Kontakttext bearbeitest du direkt auf der Kursinfo-Seite – so, wie ihn die Teilnehmenden sehen.</p>
+      <a class="btn btn-secondary outline" href={href.info}>Kursinfo öffnen und bearbeiten</a>
+    </section>
     <div class="foot">
       <a class="btn btn-secondary outline" href={href.list}>Teilnehmer-Ansicht öffnen</a>
       <button class="btn btn-secondary outline" onclick={signOut}>Abmelden</button>
@@ -63,6 +68,14 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .small {
+    font: 400 14px/1.45 var(--font-sans);
   }
   .foot {
     display: flex;

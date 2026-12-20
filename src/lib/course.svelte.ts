@@ -6,6 +6,7 @@
  * - Die letzte Antwort wird lokal gespeichert: Die App startet sofort und auch offline.
  */
 import { config } from '../config';
+import { applyTheme } from './theme';
 import { sampleCatalog } from './sample-data';
 import type { Catalog } from './types';
 
@@ -77,13 +78,14 @@ async function fetchCatalog(code: string): Promise<Catalog> {
     if (res.status === 401) throw new InvalidCodeError();
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    return { categories: data.categories, recordings: data.recordings, courseInfo: data.courseInfo };
+    return { categories: data.categories, recordings: data.recordings, courseInfo: data.courseInfo, theme: data.theme };
   } finally {
     clearTimeout(timer);
   }
 }
 
 function setReady(catalog: Catalog, fetchedAt: number) {
+  if (catalog.theme) applyTheme(catalog.theme);
   course.catalog = catalog;
   course.fetchedAt = fetchedAt;
   course.status = 'ready';

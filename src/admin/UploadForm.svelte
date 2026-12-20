@@ -286,7 +286,7 @@
   }
   .msg {
     font: 500 14px/1.4 var(--font-sans);
-    color: #8f3b2e;
+    color: var(--c-error);
   }
   .progress {
     display: flex;

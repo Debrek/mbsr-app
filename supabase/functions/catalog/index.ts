@@ -2,7 +2,7 @@
 //
 // Teilnehmende schicken ihren Kurs-Code (POST {"code": "..."}).
 // Stimmt er, bekommen sie Kategorien, sichtbare Übungen mit zeitlich begrenzten
-// Audio-Adressen (24 h) und den Kursinfo-Text. Stimmt er nicht: 401.
+// Audio-Adressen (24 h), den Kursinfo-Text und das gewählte Design. Stimmt er nicht: 401.
 //
 // Aufruf nur mit dem öffentlichen „publishable“ Schlüssel der App (apikey-Header).
 // Ohne gültigen Code gibt es keine Daten und keine Audio-Adressen.
@@ -51,7 +51,7 @@ export default {
     const db = ctx.supabaseAdmin;
     const { data: settings, error: settingsError } = await db
       .from("settings")
-      .select("course_code, course_info")
+      .select("course_code, course_info, theme")
       .eq("id", 1)
       .single();
     if (settingsError || !settings) return json({ error: "server" }, 500);
@@ -93,6 +93,7 @@ export default {
         }))
         .filter((r) => r.audioUrl),
       courseInfo: settings.course_info,
+      theme: settings.theme,
       expiresAt: Date.now() + URL_TTL_SEC * 1000,
     });
   }),

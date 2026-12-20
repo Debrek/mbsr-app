@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
-import { config } from './src/config';
+import { config } from './src/config.ts';
 
 // `npm run handy` startet den Server mit HTTPS (selbst signiert) für Tests im Heimnetz.
 export default defineConfig(({ mode }) => ({
@@ -36,9 +36,9 @@ export default defineConfig(({ mode }) => ({
       },
       injectManifest: {
         // App-Hülle immer speichern – Audio nie automatisch, nur auf Wunsch.
-        // Der Verwaltungsbereich (AdminApp-…) braucht ohnehin Internet: nicht vorab laden.
+        // Der Verwaltungsbereich (AdminApp-…, admin.svelte-…, Kursinfo-Editor) braucht ohnehin Internet: nicht vorab laden.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        globIgnores: ['**/audio/**', '**/AdminApp-*', '**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
+        globIgnores: ['**/audio/**', '**/AdminApp-*', '**/admin.svelte-*', '**/CourseInfoEditor-*', '**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
       },
       devOptions: { enabled: false },
     }),

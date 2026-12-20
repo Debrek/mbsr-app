@@ -49,7 +49,7 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: var(--c-white);
+    background: var(--c-accent-contrast);
     color: var(--c-accent);
     display: flex;
     align-items: center;
@@ -57,7 +57,8 @@
   }
   .title {
     flex: 1;
-    font: 600 20px/1.2 var(--font-serif);
+    font: var(--title-weight) 20px/1.2 var(--font-serif);
+    font-variation-settings: 'SOFT' var(--serif-soft);
   }
   .track {
     display: block;
@@ -69,6 +70,6 @@
     display: block;
     height: 4px;
     border-radius: 2px;
-    background: var(--c-white);
+    background: var(--c-accent-contrast);
   }
 </style>

@@ -166,7 +166,7 @@
   }
   .label-small {
     font: 500 13px/1.3 var(--font-sans);
-    color: #4f5b4b;
+    color: var(--c-on-soft);
   }
   .code {
     font: 600 18px/1.2 var(--font-sans);
@@ -239,7 +239,7 @@
   .msg {
     margin-top: 8px;
     font: 500 14px/1.4 var(--font-sans);
-    color: #8f3b2e;
+    color: var(--c-error);
   }
   .suggest {
     margin-top: 2px;

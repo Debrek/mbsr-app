@@ -179,7 +179,7 @@
   .msg {
     margin-top: 8px;
     font: 500 14px/1.4 var(--font-sans);
-    color: #8f3b2e;
+    color: var(--c-error);
   }
   .edit {
     display: flex;
@@ -204,7 +204,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: #8f3b2e;
+    color: var(--c-error);
     font: 600 14px/1 var(--font-sans);
     text-decoration: underline;
     text-underline-offset: 3px;

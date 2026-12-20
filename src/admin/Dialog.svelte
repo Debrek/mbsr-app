@@ -50,10 +50,10 @@
     border-radius: var(--r-panel);
     background: var(--c-surface);
     color: var(--c-text);
-    box-shadow: 0 12px 40px rgba(43, 43, 38, 0.25);
+    box-shadow: 0 12px 40px rgb(var(--shadow) / 0.25);
   }
   dialog::backdrop {
-    background: rgba(43, 43, 38, 0.45);
+    background: rgb(var(--shadow) / 0.45);
   }
   .box {
     display: flex;

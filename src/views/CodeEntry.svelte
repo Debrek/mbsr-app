@@ -62,12 +62,12 @@
     text-transform: uppercase;
   }
   .code[aria-invalid='true'] {
-    border-color: #a5493b;
+    border-color: var(--c-error-line);
   }
   .msg {
     margin-top: 8px;
     font: 500 14px/1.4 var(--font-sans);
-    color: #8f3b2e; /* 6,9:1 auf Kartenfläche */
+    color: var(--c-error);
   }
   .btn {
     margin-top: 16px;

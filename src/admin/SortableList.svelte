@@ -169,7 +169,7 @@
   .active .it.lifted {
     z-index: 2;
     transition: none;
-    box-shadow: 0 6px 20px rgba(43, 43, 38, 0.18);
+    box-shadow: 0 6px 20px rgb(var(--shadow) / 0.18);
   }
   .settling .it {
     transition: none;

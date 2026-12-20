@@ -30,7 +30,7 @@
     background: var(--c-text);
     color: var(--c-surface);
     font: 500 14px/1.35 var(--font-sans);
-    box-shadow: 0 6px 24px rgb(43 43 38 / 0.18);
+    box-shadow: 0 6px 24px rgb(var(--shadow) / 0.18);
     animation: rise 0.25s var(--ease);
   }
   @keyframes rise {
