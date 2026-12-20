@@ -34,6 +34,3 @@ Bei Fragen erreichst du mich gern per E-Mail oder in der nächsten Kursstunde.
 Herzlich,
 ${config.leaderName}`,
 };
-
-/** Beispiel: welche Aufnahmen als „offline gespeichert“ gelten (echt ab Etappe 4) */
-export const sampleOfflineIds = new Set(['r01', 'r02']);

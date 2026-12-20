@@ -28,3 +28,12 @@ export function formatRemaining(remainingSec: number): string {
   const s = Math.max(0, Math.round(remainingSec));
   return s >= 60 ? `noch ${Math.round(s / 60)} Min.` : `noch ${s} Sek.`;
 }
+
+const num = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+
+/** 21_600_618 → „21,6 MB“ */
+export function formatBytes(bytes: number): string {
+  if (bytes >= 1e9) return `${num.format(bytes / 1e9)} GB`;
+  if (bytes >= 1e6) return `${num.format(bytes / 1e6)} MB`;
+  return `${num.format(Math.max(1, Math.round(bytes / 1e3)))} KB`;
+}

@@ -11,7 +11,8 @@
     | 'info'
     | 'grip'
     | 'upload'
-    | 'close';
+    | 'close'
+    | 'trash';
 </script>
 
 <script lang="ts">
@@ -60,6 +61,8 @@
       <path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4" />
     {:else if name === 'music'}
       <path d="M9 18V6l11-2v12" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" />
+    {:else if name === 'trash'}
+      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3" />
     {:else if name === 'close'}
       <path d="M6 6l12 12M18 6L6 18" />
     {:else if name === 'info'}

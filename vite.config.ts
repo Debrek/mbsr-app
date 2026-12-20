@@ -1,13 +1,41 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import basicSsl from '@vitejs/plugin-basic-ssl';
+import { VitePWA } from 'vite-plugin-pwa';
 
-// base: './' → die gebaute App funktioniert unter jeder Adresse,
-// z. B. https://<name>.github.io/mbsr-app/ (Routing läuft über #/…).
-//
-// `npm run handy` startet den Server mit HTTPS (selbst signiert), damit
-// Sperrbildschirm-Steuerung & Co. auch beim Test im WLAN auf dem iPhone gehen.
+// `npm run handy` startet den Server mit HTTPS (selbst signiert) für Tests im Heimnetz.
 export default defineConfig(({ mode }) => ({
-  base: './',
-  plugins: [svelte(), ...(mode === 'handy' ? [basicSsl()] : [])],
+  base: '/', // die App liegt direkt unter https://mbsr-lorch.de/
+  plugins: [
+    svelte(),
+    VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      registerType: 'prompt', // Updates spielt src/pwa.ts sanft ein
+      injectRegister: false,
+      manifest: {
+        name: 'Achtsamkeit – Deine Übungen',
+        short_name: 'Achtsamkeit',
+        description: 'Angeleitete Achtsamkeitsübungen zum Anhören – auch offline.',
+        lang: 'de',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        theme_color: '#4A6349',
+        background_color: '#F6F1E7',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+        ],
+      },
+      injectManifest: {
+        // App-Hülle immer speichern – Audio nie automatisch, nur auf Wunsch
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globIgnores: ['**/audio/**', '**/*-cyrillic*', '**/*-greek*', '**/*-vietnamese*'],
+      },
+      devOptions: { enabled: false },
+    }),
+    ...(mode === 'handy' ? [basicSsl()] : []),
+  ],
 }));

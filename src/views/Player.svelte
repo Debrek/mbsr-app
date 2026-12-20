@@ -7,6 +7,7 @@
   import { player, load, toggle, seek, SKIP_SEC } from '../lib/player.svelte';
   import { progress, setPosition } from '../lib/progress.svelte';
   import { href } from '../lib/router.svelte';
+  import { offline } from '../lib/offline.svelte';
   import type { Catalog } from '../lib/types';
 
   let { catalog, id }: { catalog: Catalog; id: string } = $props();
@@ -93,11 +94,15 @@
     </p>
 
     <div class="spacer"></div>
-    <Notice
-      icon="check"
-      title="Du kannst den Bildschirm sperren"
-      text="Die Übung läuft weiter. Pause und Spulen gehen auch auf dem Sperrbildschirm."
-    />
+    {#if offline.saved[id]}
+      <Notice icon="check" title="Offline gespeichert" text="Läuft auch ohne Internet und bei gesperrtem Bildschirm" />
+    {:else}
+      <Notice
+        icon="check"
+        title="Du kannst den Bildschirm sperren"
+        text="Die Übung läuft weiter. Pause und Spulen gehen auch auf dem Sperrbildschirm."
+      />
+    {/if}
   {:else}
     <h1 class="title-l missing" tabindex="-1">Diese Übung gibt es nicht mehr</h1>
     <p class="muted">Vielleicht wurde sie von der Kursleitung ausgeblendet. Geh zurück zur Übersicht.</p>

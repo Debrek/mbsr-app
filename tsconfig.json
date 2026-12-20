@@ -10,7 +10,8 @@
     ],
     "types": [
       "vite/client",
-      "svelte"
+      "svelte",
+      "vite-plugin-pwa/client"
     ],
     "strict": true,
     "noEmit": true,
@@ -31,5 +32,8 @@
     {
       "package": "@sveltejs/ts-content-mapper"
     }
+  ],
+  "exclude": [
+    "src/sw.ts"
   ]
 }

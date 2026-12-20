@@ -43,7 +43,7 @@
       {#if router.route.name === 'player'}
         <Player {catalog} id={router.route.id} />
       {:else if router.route.name === 'offline'}
-        <Offline />
+        <Offline {catalog} />
       {:else if router.route.name === 'info'}
         <CourseInfo {catalog} />
       {:else}

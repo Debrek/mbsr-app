@@ -6,5 +6,9 @@ import './styles/base.css';
 
 import { mount } from 'svelte';
 import App from './App.svelte';
+import { initOffline } from './lib/offline.svelte';
+import { setupPwa } from './pwa';
 
 mount(App, { target: document.getElementById('app')! });
+initOffline();
+setupPwa();

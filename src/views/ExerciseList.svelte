@@ -4,10 +4,10 @@
   import RecordingRow from '../components/RecordingRow.svelte';
   import { config } from '../config';
   import { groupByCategory } from '../lib/catalog';
-  import { sampleOfflineIds } from '../lib/sample-data';
   import { progress } from '../lib/progress.svelte';
   import { player } from '../lib/player.svelte';
-  import { showToast } from '../lib/toast.svelte';
+  import { offline } from '../lib/offline.svelte';
+  import Notice from '../components/Notice.svelte';
   import type { Catalog } from '../lib/types';
 
   let { catalog }: { catalog: Catalog } = $props();
@@ -21,11 +21,6 @@
     const positionSec = r ? (progress.positions[r.id] ?? 0) : 0;
     return r && positionSec > 0 ? { recording: r, positionSec } : null;
   });
-
-  function download() {
-    // Etappe 4: echtes Offline-Speichern über Service Worker + Cache
-    showToast('Offline-Speichern kommt in Etappe 4.');
-  }
 </script>
 
 <div class="page">
@@ -34,6 +29,12 @@
     title="Deine Übungen"
     subtitle="Angeleitete Aufnahmen von {config.leaderName}"
   />
+
+  {#if !offline.online}
+    <div class="offline-note">
+      <Notice icon="info" title="Du bist gerade offline" text="Gespeicherte Übungen kannst du trotzdem anhören." />
+    </div>
+  {/if}
 
   {#if last}
     <div class="continue">
@@ -48,11 +49,7 @@
         <ul role="list">
           {#each group.recordings as recording (recording.id)}
             <li>
-              <RecordingRow
-                {recording}
-                offline={sampleOfflineIds.has(recording.id)}
-                ondownload={download}
-              />
+              <RecordingRow {recording} />
             </li>
           {/each}
         </ul>
@@ -64,7 +61,8 @@
 </div>
 
 <style>
-  .continue {
+  .continue,
+  .offline-note {
     margin-top: 24px;
   }
   .groups {
